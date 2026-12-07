@@ -1,7 +1,7 @@
 import { useId } from 'react'
 
-/** Mughal jaali (lattice), after the cream screens in the dining room. Used once, as the carved
- *  band above the footer. Fills its parent - give the parent `relative` and a height. */
+/** Mughal jaali (lattice), after the cream screens in the dining room. Drawn as a thin carved
+ *  band by JaaliBand. Fills its parent - give the parent `relative` and a height. */
 export default function Jaali({ className = 'text-brass/30', size = 32 }) {
     const id = useId()
     const s = size

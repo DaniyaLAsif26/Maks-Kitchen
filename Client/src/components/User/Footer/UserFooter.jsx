@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 import Logo from '../../Logo/Logo'
-import Jaali from '../../Common/Jaali'
+import JaaliBand from '../../Common/JaaliBand'
 import { CONTACT, tel, directions, LINKS } from '../../../constants/contact'
 import { wrap } from '../../../constants/layout'
 import { navLinks } from '../../../constants/navigation'
@@ -12,9 +12,7 @@ export default function UserFooter() {
     return (
         <footer className="bg-ink pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-[15px] text-paper/60 lg:pb-0">
             {/* Carved lattice band, like the screens in the dining room */}
-            <div aria-hidden="true" className="relative h-7 border-b border-white/10 bg-ink-soft">
-                <Jaali className="text-brass/35" size={28} />
-            </div>
+            <JaaliBand className="border-t-transparent border-b-white/10 bg-ink-soft" />
 
             <div className={`${wrap} grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]`}>
                 <div>

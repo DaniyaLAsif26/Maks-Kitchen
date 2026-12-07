@@ -1,12 +1,16 @@
 import { IMAGES } from '../../constants/images'
 import { CONTACT, LINKS } from '../../constants/contact'
 import { wrap } from '../../constants/layout'
+import JaaliBand from '../Common/JaaliBand'
 
 /** The dining room in a few photos, staggered like a magazine spread, on the navy of the booths. */
 export default function Ambience() {
     return (
-        <section id="inside" className="scroll-mt-20 bg-navy-deep py-14 text-paper sm:py-24 lg:py-28">
-            <div className={wrap}>
+        <section id="inside" className="scroll-mt-20 bg-navy-deep text-paper">
+            {/* The lattice from the screens in this room, in the brass of its fittings */}
+            <JaaliBand className="border-t-transparent border-b-white/10 bg-navy" tone="text-brass/45" />
+
+            <div className={`${wrap} py-14 sm:py-24 lg:py-28`}>
                 <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
                     <h2 className="font-display text-[2.4rem] leading-[1.02] sm:text-6xl lg:col-span-7">
                         Booths by the window, the city lit up outside.
