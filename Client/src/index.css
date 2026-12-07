@@ -51,3 +51,16 @@
     display: none;
   }
 }
+
+/* The hero fills the screen left between the sticky header (65px on phones, 73px from tablets up)
+   and, below laptop size, the 49px Call / Directions / Book bar. It still grows if its content needs it. */
+@utility min-h-hero {
+  min-height: calc(100vh - 114px);
+  min-height: calc(100svh - 114px - env(safe-area-inset-bottom));
+  @media (width >= 40rem) {
+    min-height: calc(100svh - 122px - env(safe-area-inset-bottom));
+  }
+  @media (width >= 64rem) {
+    min-height: clamp(560px, calc(100svh - 73px), 56rem);
+  }
+}

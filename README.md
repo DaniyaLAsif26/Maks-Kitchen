@@ -53,9 +53,9 @@ and a few handwritten notes in Kalam. The copy is written in the restaurant's ow
 ## Homepage sections
 
 1. **Navbar**: logo, section links, *Order online* (Zomato), *Book a table*; a full-width menu on phones and tablets
-2. **Hero**: the biryani with a handwritten price (photo first on phones), what they cook and when, Google and Zomato ratings
-3. **Order these**: Zafrani Mutton Biryani, Thread Chicken, Apollo Fish, Chicken 99, Goan Prawns,
-   Apricot Delight, with how many Google reviews name each one
+2. **Hero**: sized to fit the first screen; the biryani with a handwritten note (photo first on phones), "Biryani, tandoor & Chinese.", hours and booking
+3. **Order these**: on cream after the dark hero; Zafrani Mutton Biryani, Thread Chicken, Apollo Fish, Chicken 99,
+   Goan Prawns and Apricot Delight, each with a photo and a line about the dish
 4. **Menu**: a printed-style menu card with the restaurant's 11 sections (*Angaar Ke Tohfe*,
    *Basmati Khazana*, *Dariya Ke Daaman Se*…), search and a vegetarian-only filter
 5. **Inside**: a photo spread on navy (the colour of their booths)

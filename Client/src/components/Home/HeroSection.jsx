@@ -2,41 +2,45 @@ import { Link } from 'react-router-dom'
 
 import HandNote from '../Common/HandNote'
 import { IMAGES } from '../../constants/images'
-import { formatPrice } from '../../utils/price'
 
 // Lines the left column up with the centred page container while the photo runs to the edge
 const alignLeft = 'px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-14'
 
-/** Phones and tablets get the photo first, then the words; laptops get them side by side. */
+/** Fills the first screen. Phones and tablets get the photo on top (it takes whatever height the
+ *  words leave over), laptops get the words and the photo side by side. */
 export default function HeroSection() {
     return (
         <section className="bg-ink text-paper">
-            <div className="grid lg:min-h-[640px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-                <div className="relative aspect-[5/4] sm:aspect-[16/10] lg:order-last lg:aspect-auto">
+            <div className="flex min-h-hero flex-col lg:grid lg:grid-cols-2">
+                <div className="relative min-h-48 flex-1 sm:min-h-80 lg:order-last lg:min-h-0">
                     <img
                         src={IMAGES.heroBiryani}
                         alt="Mutton dum biryani served in a handi"
                         className="absolute inset-0 size-full object-cover"
                         fetchPriority="high"
                     />
-                    <HandNote arrow="down" className="absolute left-[8%] top-[6%] text-xl sm:left-[30%] sm:top-[8%] sm:text-3xl lg:left-[40%] lg:top-[11%]">
-                        Zafrani mutton biryani,<br />{formatPrice(515)}
+                    <HandNote
+                        arrow="down"
+                        arrowSize="h-12 w-9 sm:h-20 sm:w-14"
+                        className="absolute left-[24%] top-[7%] text-xl sm:left-[30%] sm:top-[8%] sm:text-3xl lg:top-[11%] xl:left-[40%]"
+                    >
+                        Zafrani mutton biryani
                     </HandNote>
                 </div>
 
-                <div className={`${alignLeft} flex flex-col justify-center pb-12 pt-9 sm:pb-16 sm:pt-12 lg:py-20`}>
+                <div className={`${alignLeft} flex shrink-0 flex-col justify-center pb-8 pt-6 sm:pb-12 sm:pt-10 lg:py-10`}>
                     <p className="text-sm font-medium text-brass-light">Mehdipatnam, Hyderabad</p>
 
-                    <h1 className="mt-4 max-w-[13ch] font-display text-[clamp(2.4rem,11.5vw,4rem)] leading-[0.98] sm:mt-5 sm:max-w-none lg:text-6xl xl:text-[5.4rem]">
-                        Biryani, kebabs and a table by the window.
+                    <h1 className="mt-3 font-display text-[clamp(2.2rem,10vw,4rem)] leading-[1.02] sm:mt-4 lg:text-6xl">
+                        Biryani, tandoor &amp; Chinese.
                     </h1>
 
-                    <p className="mt-5 max-w-md text-[17px] leading-relaxed text-paper/70 sm:mt-7 sm:text-lg">
-                        Mak’s Kitchen is a family restaurant on the fourth floor, above KFC on the PVNR Expressway.
-                        We cook Mughlai, North Indian and Chinese, every day from 1 PM till midnight.
+                    <p className="mt-4 max-w-md text-base leading-relaxed text-paper/70 sm:mt-6 sm:text-lg">
+                        A family restaurant on the fourth floor, above KFC on the PVNR Expressway. Open every day,
+                        1 PM till midnight.
                     </p>
 
-                    <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 sm:mt-9">
+                    <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 sm:mt-8">
                         <Link to="/#book" className="rounded-md bg-saffron px-7 py-3.5 font-bold text-ink transition hover:bg-yellow-400">
                             Book a table
                         </Link>
@@ -45,7 +49,8 @@ export default function HeroSection() {
                         </Link>
                     </div>
 
-                    <p className="mt-10 max-w-md border-t border-white/10 pt-5 text-sm leading-relaxed text-paper/55 sm:mt-14">
+                    {/* Left off phones so the whole hero fits on one screen; the Reviews section has the numbers */}
+                    <p className="mt-10 hidden max-w-md border-t border-white/10 pt-5 text-sm leading-relaxed text-paper/55 sm:block lg:mt-12">
                         <strong className="font-semibold text-paper">4.2 on Google</strong> from 3,407 reviews, and{' '}
                         <strong className="font-semibold text-paper">4.5 on Zomato</strong> from over 9,000 delivery ratings.
                     </p>
