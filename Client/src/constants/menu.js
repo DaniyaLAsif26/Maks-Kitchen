@@ -1,23 +1,19 @@
-import { IMAGES } from './images'
-
 /** The restaurant's menu, grouped the way they name it ("Angaar Ke Tohfe", "Basmati Khazana"...).
  *  Dishes and prices are from their Zomato online-ordering menu (Dec 2026), so confirm dine-in
  *  prices with the restaurant. `veg: true` shows the green veg mark; everything else is non-veg.
- *  `tag` marks a dish as a favourite in the menu list. */
+ *  `tag` adds a handwritten note next to the dish. */
 export const MENU = [
     {
         id: 'tandoor',
         title: 'Angaar Ke Tohfe',
-        subtitle: 'Tandoor & kebabs',
-        icon: 'flame',
-        image: IMAGES.kebabPlatter,
-        note: 'Kebabs and tikkas fired in the clay tandoor.',
+        subtitle: 'From the tandoor',
+        note: 'Cooked in the clay oven.',
         items: [
             { name: 'Tandoori Chicken', price: 350 },
             { name: 'Chicken Tikka', price: 500 },
             { name: 'Murgh Malai Kebab', price: 500 },
             { name: 'Reshmi Kebab', price: 500 },
-            { name: 'Kandhari Kebab', price: 500, tag: 'House style' },
+            { name: 'Kandhari Kebab', price: 500 },
             { name: 'Haryali Kebab', price: 500 },
             { name: 'Garlic Kebab', price: 500 },
             { name: 'Sheekh Kebab', desc: 'Minced mutton', price: 625 },
@@ -30,11 +26,9 @@ export const MENU = [
         id: 'biryani',
         title: 'Basmati Khazana',
         subtitle: 'Biryani & rice',
-        icon: 'pot',
-        image: IMAGES.biryani,
-        note: 'Long-grain basmati, slow-cooked on dum.',
+        note: 'The biryani is slow-cooked on dum.',
         items: [
-            { name: 'Mutton Dum Biryani', desc: 'The Zafrani biryani diners keep coming back for', price: 515, tag: 'Signature' },
+            { name: 'Mutton Dum Biryani', desc: 'Our Zafrani biryani', price: 515, tag: 'Try this' },
             { name: 'Chicken Maks Special Rice', price: 300, tag: 'House special' },
             { name: 'Veg Maks Special Rice', price: 280, veg: true },
             { name: 'Mixed Fried Rice', price: 300 },
@@ -50,12 +44,10 @@ export const MENU = [
         id: 'curries',
         title: 'Kadai Ke Nazrane',
         subtitle: 'Chicken curries',
-        icon: 'bowl',
-        image: IMAGES.butterChicken,
-        note: 'Mughlai and North Indian gravies, finished in the kadai.',
+        note: 'Mughlai and North Indian gravies. Order a naan or two.',
         items: [
             { name: 'Butter Chicken', price: 500 },
-            { name: 'Murgh Kandhari', price: 500, tag: 'House style' },
+            { name: 'Murgh Kandhari', price: 500 },
             { name: 'Hyderabadi Chicken', price: 500 },
             { name: 'Dum Ka Chicken', price: 500 },
             { name: 'Chicken Tikka Masala', price: 500 },
@@ -71,13 +63,10 @@ export const MENU = [
     {
         id: 'mutton',
         title: 'Mutton Delicacies',
-        subtitle: 'Ghosht specials',
-        icon: 'bowl',
-        image: IMAGES.curry,
-        note: 'Tender mutton, rich masalas.',
+        note: 'Rich gravies and dry fries.',
         items: [
             { name: 'Rogan Ghosht', price: 573 },
-            { name: 'Mutton Kandhari', price: 573, tag: 'House style' },
+            { name: 'Mutton Kandhari', price: 573 },
             { name: 'Dum Ka Mutton', price: 573 },
             { name: 'Mutton Masala', price: 573 },
             { name: 'Achari Mutton', price: 573 },
@@ -91,11 +80,9 @@ export const MENU = [
         id: 'seafood',
         title: 'Dariya Ke Daaman Se',
         subtitle: 'Murrel fish & prawns',
-        icon: 'fish',
-        image: IMAGES.prawns,
-        note: 'Murrel fish and prawns, Indian and Chinese style.',
+        note: 'Done Indian or Chinese style.',
         items: [
-            { name: 'Apollo Fish Dry', price: 573, tag: 'Diners’ pick' },
+            { name: 'Apollo Fish Dry', price: 573, tag: 'Try this' },
             { name: 'Goan Prawns Dry', price: 573 },
             { name: 'Golden Fried Prawns', price: 573 },
             { name: 'Fish Hara Masala Dry', price: 573 },
@@ -113,11 +100,9 @@ export const MENU = [
         id: 'chinese',
         title: 'Kadai Ke Nazrane · Chinese',
         subtitle: 'Indo-Chinese starters',
-        icon: 'chopsticks',
-        image: IMAGES.sizzler,
-        note: 'Wok-tossed, dry or with gravy.',
+        note: 'Several come dry or with gravy, your choice.',
         items: [
-            { name: 'Thread Chicken Dry', price: 500, tag: 'Most loved' },
+            { name: 'Thread Chicken Dry', price: 500, tag: 'Try this' },
             { name: 'Chicken 99', price: 470, tag: 'House special' },
             { name: 'Stick Chicken', price: 500 },
             { name: 'Chicken Majestic Dry', price: 470 },
@@ -134,9 +119,6 @@ export const MENU = [
     {
         id: 'noodles',
         title: 'Noodles & Chopsuey',
-        subtitle: 'From the wok',
-        icon: 'chopsticks',
-        image: IMAGES.chilliChicken,
         note: 'Chicken, mixed or veg.',
         items: [
             { name: 'Mixed Chinese Chopsuey', price: 390 },
@@ -156,9 +138,7 @@ export const MENU = [
         id: 'veg',
         title: 'Paneer Ka Khazana',
         subtitle: 'Paneer & vegetarian',
-        icon: 'leaf',
-        image: IMAGES.gravy,
-        note: 'A full vegetarian spread, Indian and Chinese.',
+        note: 'Indian and Chinese, all vegetarian.',
         items: [
             { name: 'Paneer Butter Masala', price: 450, veg: true },
             { name: 'Shahi Paneer', price: 450, veg: true },
@@ -177,10 +157,7 @@ export const MENU = [
     {
         id: 'soups',
         title: 'Soups & Rolls',
-        subtitle: 'To begin with',
-        icon: 'soup',
-        image: IMAGES.goldenBites,
-        note: 'Warm starters while the tandoor fires up.',
+        note: 'Something to start with.',
         items: [
             { name: 'Chicken Manchow Soup', price: 200 },
             { name: 'Chicken Hot and Sour Soup', price: 200 },
@@ -198,10 +175,8 @@ export const MENU = [
     {
         id: 'breads',
         title: 'Roti Ki Farmaish',
-        subtitle: 'Breads from the tandoor',
-        icon: 'bread',
-        image: IMAGES.naan,
-        note: 'Straight from the clay oven to your table.',
+        subtitle: 'Breads',
+        note: 'Straight out of the tandoor.',
         items: [
             { name: 'Roghni Naan', price: 85, veg: true },
             { name: 'Butter Naan', price: 60, veg: true },
@@ -216,12 +191,9 @@ export const MENU = [
     {
         id: 'desserts',
         title: 'Desserts & Sides',
-        subtitle: 'Something sweet',
-        icon: 'sparkle',
-        image: IMAGES.dessert,
         note: 'Save room for the Apricot Delight.',
         items: [
-            { name: 'Apricot Delight', price: 200, veg: true, tag: 'Must try' },
+            { name: 'Apricot Delight', price: 200, veg: true, tag: 'Try this' },
             { name: 'Trifle Pudding', price: 200, veg: true },
             { name: 'Mix Raita', price: 100, veg: true },
             { name: 'Green Salad', price: 90, veg: true },
@@ -230,6 +202,3 @@ export const MENU = [
         ],
     },
 ]
-
-/** Count shown in the hero and about stats - the full Zomato menu has 160+ dishes */
-export const DISH_COUNT = '160+'

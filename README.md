@@ -24,20 +24,19 @@ Client/
   vite.config.js
   public/favicon.svg
   src/
-    main.jsx, App.jsx, index.css     # entry, router + toaster, theme (colours, fonts, animations)
+    main.jsx, App.jsx, index.css     # entry, router + toaster, theme (colours, fonts)
     routes/router.jsx                # only "/" for now
     layouts/                         # RootLayout (scroll restore), UserLayout (navbar, footer, mobile bar)
     components/
       Home/                          # one file per homepage section
-        HeroSection, Marquee, About, Signatures, Menu/, Ambience,
-        Amenities, Reviews, Reserve, Faq, Visit
+        HeroSection, Signatures, Menu/, Ambience, Reviews, Reserve, Visit
       User/Navbar, User/Footer, User/MobileActionBar
-      Common/                        # SectionHeading, SectionAccents (jaali pattern, ornaments), VegMark
+      Common/                        # HandNote (handwritten notes), Jaali (lattice band), VegMark
       Icon/, Logo/
     constants/                       # all content lives here, so edit it here
-      contact.js                     # phone, address, hours, links, ratings
+      contact.js                     # phone, address, hours, links
       menu.js                        # full menu by the restaurant's own section names
-      signatures.js                  # featured dishes, "known for", marquee
+      signatures.js                  # the "Order these" dishes
       images.js                      # every photo URL in one place
       navigation.js, layout.js
     hooks/useOpenStatus.js           # live "Open now / Closed" from IST time
@@ -45,20 +44,31 @@ Client/
     utils/price.js
 ```
 
+## Look and feel
+
+Set like a printed restaurant menu, not a template: flat colours from the dining room (ink, navy
+booths, brass, a saffron and chilli-red from their sign), Rozha One for headings, Figtree for text,
+and a few handwritten notes in Kalam. The copy is written in the restaurant's own voice ("we").
+
 ## Homepage sections
 
-1. **Top bar + navbar**: live open/closed status, address, Instagram, phone, *Order online* (Zomato), *Reserve a table*
-2. **Hero**: their own tagline "Combining good flavours & fine dining", the biryani plate, Google and Zomato ratings
-3. **Dish marquee**
-4. **The dining room**: ambience in words, 160+ dishes, 3 cuisines, hours, ₹1,100 for two, "known for" tags
-5. **House signatures**: Zafrani Mutton Biryani, Thread Chicken, Apollo Fish, Chicken 99, Goan Prawns, Apricot Delight, with the number of Google reviews that name each one
-6. **Menu explorer**: 11 sections under the restaurant's own names (*Angaar Ke Tohfe*, *Basmati Khazana*, *Dariya Ke Daaman Se*…), search and a veg-only filter
-7. **Ambience**: photo mosaic on navy (the colour of their booths)
-8. **Good to know**: amenities from Zomato (family friendly, free parking, Wi-Fi, step-free entry…)
-9. **Reviews**: real ratings and the most-mentioned dishes, with no invented testimonials
-10. **Reserve a table**: validated form (react-hook-form + zod)
-11. **FAQs**, then **Visit us** with an embedded Google Map
-12. **Footer**, plus a Call / Directions / Reserve bar on phones
+1. **Navbar**: logo, section links, *Order online* (Zomato), *Book a table*; a full-width menu on phones and tablets
+2. **Hero**: the biryani with a handwritten price (photo first on phones), what they cook and when, Google and Zomato ratings
+3. **Order these**: Zafrani Mutton Biryani, Thread Chicken, Apollo Fish, Chicken 99, Goan Prawns,
+   Apricot Delight, with how many Google reviews name each one
+4. **Menu**: a printed-style menu card with the restaurant's 11 sections (*Angaar Ke Tohfe*,
+   *Basmati Khazana*, *Dariya Ke Daaman Se*…), search and a vegetarian-only filter
+5. **Inside**: a photo spread on navy (the colour of their booths)
+6. **Reviews**: real ratings and the most-mentioned dishes, with no invented testimonials
+7. **Book a table**: validated form (react-hook-form + zod), or call
+8. **Finding us**: directions, live hours, the map and practical details
+9. **Footer**, plus a Call / Directions / Book bar on phones and tablets
+
+## Phones and tablets first
+
+Most visitors will be on a phone, so every section is laid out for 320px and up, then tablets, then laptops:
+the menu's section names become a swipeable row, form fields use 16px text so iPhones don't zoom in,
+buttons and form fields are sized for thumbs, and the map sits right after the address on small screens.
 
 ## Before showing it to the restaurant
 

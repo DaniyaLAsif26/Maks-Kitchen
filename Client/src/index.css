@@ -1,61 +1,33 @@
 @import "tailwindcss";
 
-/* Palette taken from the restaurant itself:
-   - ink      espresso-dark backdrops of their Instagram food shots
-   - navy     the velvet booths and the staff waistcoats
-   - brass    lanterns, plate rims and the gold serif type on their posts
+/* Colours taken from the restaurant itself:
+   - ink      the dark backdrops of their Instagram food photos
+   - navy     the velvet booths and staff waistcoats
+   - brass    lanterns and plate rims
    - saffron  + chilli: the yellow script and red ribbon of the logo
-   - ivory    + sand: the cream jaali screens of the dining room
-   Usable anywhere as bg-ink, text-brass-light, ring-navy/20, etc. */
+   - paper    + sand: the cream jaali screens, and a printed menu card */
 @theme {
-  --color-ink: #120e0b;
-  --color-ink-soft: #1d1713;
-  --color-ink-line: #2e2520;
+  --color-ink: #15110e;
+  --color-ink-soft: #221b16;
 
   --color-navy: #1a2347;
-  --color-navy-deep: #0f1530;
+  --color-navy-deep: #111833;
 
-  --color-brass: #c8a25a;
-  --color-brass-light: #e6c987;
-  --color-brass-dark: #9a7a3c;
+  --color-brass: #b8924a;
+  --color-brass-light: #dcc08a;
 
-  --color-saffron: #f4c21b;
-  --color-chilli: #c62828;
+  --color-saffron: #f2b705;
+  --color-chilli: #c2261f;
 
-  --color-ivory: #f8f3ea;
-  --color-sand: #efe5d3;
+  --color-paper: #f6f0e4;
+  --color-sand: #ebe1cd;
 
-  /* Body text, display serif for headings and the script used by the logo (loaded in main.jsx) */
+  /* Rozha One (Indian Type Foundry) for headlines - it has the feel of old Hyderabad signboards.
+     Kalam for the odd handwritten note. Yellowtail is only used by the logo. */
   --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-  --font-display: 'Cormorant Garamond Variable', ui-serif, Georgia, serif;
+  --font-display: 'Rozha One', ui-serif, Georgia, serif;
+  --font-hand: 'Kalam', 'Comic Sans MS', cursive;
   --font-script: 'Yellowtail', cursive;
-
-  /* Hero and section motion */
-  --animate-spin-slow: spin 60s linear infinite;
-  --animate-spin-slower: spin 90s linear infinite reverse;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-flicker: flicker 4s ease-in-out infinite;
-  --animate-steam: steam 3.2s ease-in-out infinite;
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-  /* The strip holds the list twice, so sliding it half its width loops seamlessly */
-  @keyframes marquee {
-    to { transform: translateX(-50%); }
-  }
-  @keyframes flicker {
-    0%, 100% { opacity: 0.9; }
-    45% { opacity: 0.6; }
-    55% { opacity: 1; }
-  }
-  @keyframes steam {
-    0% { transform: translateY(6px) scaleY(0.9); opacity: 0; }
-    40% { opacity: 0.55; }
-    100% { transform: translateY(-14px) scaleY(1.1); opacity: 0; }
-  }
 }
 
 @layer base {
@@ -67,12 +39,12 @@
     -moz-osx-font-smoothing: grayscale;
   }
   ::selection {
-    background: var(--color-brass);
+    background: var(--color-saffron);
     color: var(--color-ink);
   }
 }
 
-/* Thin scrollbar for the horizontally scrolling menu tabs */
+/* Hides the scrollbar on the sideways-scrolling menu sections */
 @utility scrollbar-none {
   scrollbar-width: none;
   &::-webkit-scrollbar {

@@ -2,30 +2,26 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
 
-import Icon from '../Icon/Icon'
-import { Eyebrow, Ornament, Jaali } from '../Common/SectionAccents'
 import { reservationSchema, todayIST } from '../../schemas/reservationSchema'
 import { CONTACT, tel } from '../../constants/contact'
-import { IMAGES } from '../../constants/images'
 import { wrap } from '../../constants/layout'
 
-const occasions = ['Family dinner', 'Birthday', 'Anniversary', 'Business meal', 'Get-together']
+const occasions = ['Birthday', 'Anniversary', 'Family get-together', 'Office lunch or dinner']
 
-const field = 'w-full scroll-mt-32 rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink/35 focus:border-brass focus:ring-4 focus:ring-brass/20 aria-[invalid=true]:border-chilli/60'
+// 16px text stops iPhones zooming in on focus; min-h keeps date and time fields the same height as the rest
+const field = 'block min-h-12 w-full scroll-mt-32 rounded-sm border border-ink/20 bg-white px-3.5 py-2.5 text-base text-ink outline-none [&::-webkit-date-and-time-value]:text-left transition placeholder:text-ink/35 focus:border-ink focus:ring-2 focus:ring-saffron/60 aria-[invalid=true]:border-chilli'
 
-function Field({ label, error, icon, children, className = '' }) {
+function Field({ label, error, children, className = '' }) {
     return (
         <label className={`block ${className}`}>
-            <span className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink/55">
-                {icon && <Icon name={icon} className="size-3.5" />}{label}
-            </span>
+            <span className="mb-1.5 block text-sm font-medium text-ink/70">{label}</span>
             {children}
-            {error && <span role="alert" className="mt-1 block text-xs font-medium text-chilli">{error.message}</span>}
+            {error && <span role="alert" className="mt-1 block text-sm text-chilli">{error.message}</span>}
         </label>
     )
 }
 
-/** "Reserve a table" - validated booking request. Target of every /#reserve link. */
+/** "Book a table" - a booking request with validation. Target of every /#book link. */
 export default function Reserve() {
     const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({
         resolver: zodResolver(reservationSchema),
@@ -35,8 +31,8 @@ export default function Reserve() {
     // No backend yet: once the Server exists, POST `data` to /api/reservations here
     const onSubmit = async (data) => {
         await new Promise((r) => setTimeout(r, 600))
-        toast.success(`Thank you, ${data.name.split(' ')[0]}!`, {
-            description: `Table for ${data.guests} requested. We'll call ${data.phone} to confirm.`,
+        toast.success(`Thanks, ${data.name.split(' ')[0]}.`, {
+            description: `We’ll call ${data.phone} shortly to confirm your table for ${data.guests}.`,
         })
         reset()
     }
@@ -44,76 +40,59 @@ export default function Reserve() {
     const ariaInvalid = (name) => (errors[name] ? 'true' : 'false')
 
     return (
-        <section id="reserve" className={`${wrap} scroll-mt-24 py-20 sm:py-28`}>
-            <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-ink">
-                <img src={IMAGES.biryaniLift} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover opacity-30" />
-                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/90 to-ink/60" />
-                <Jaali className="-z-10 text-brass/[0.07]" size={56} />
+        <section id="book" className="scroll-mt-20 bg-chilli py-14 text-white sm:py-20 lg:py-24">
+            <div className={`${wrap} grid gap-10 lg:grid-cols-12 lg:gap-12`}>
+                <div className="lg:col-span-5">
+                    <h2 className="font-display text-[2.75rem] leading-none sm:text-6xl">Book a table</h2>
+                    <p className="mt-6 max-w-sm text-lg leading-relaxed text-white/85">
+                        Tell us the day, the time and how many of you are coming. We’ll call you back to confirm.
+                    </p>
+                    <p className="mt-8 text-white/75 sm:mt-10">Rather speak to someone?</p>
+                    <a href={tel} className="mt-1 inline-block font-display text-3xl text-white underline decoration-white/30 underline-offset-[6px] hover:decoration-white sm:text-4xl">
+                        {CONTACT.phone}
+                    </a>
+                    <p className="mt-2 text-sm text-white/65">Any day between 1 PM and midnight.</p>
+                </div>
 
-                <div className="grid items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:px-14 lg:py-16">
-                    <div className="text-ivory">
-                        <Eyebrow icon="calendar" dark>Reservations</Eyebrow>
-                        <h2 className="mt-3 font-display text-4xl font-semibold leading-[1.05] sm:text-5xl">Reserve your table</h2>
-                        <Ornament dark />
-                        <p className="mt-5 max-w-md leading-relaxed text-ivory/65">
-                            Booking for a birthday, an anniversary or a big family dinner? Send a request and our team
-                            will call you back to confirm your booth.
-                        </p>
-
-                        <ul className="mt-8 space-y-4 text-sm">
-                            <li className="flex items-center gap-3">
-                                <span className="grid size-10 place-items-center rounded-full bg-brass/15 text-brass"><Icon name="clock" className="size-4.5" /></span>
-                                <span><span className="block font-semibold">{CONTACT.hours}</span><span className="text-ivory/55">Lunch & dinner</span></span>
-                            </li>
-                            <li className="flex items-center gap-3">
-                                <span className="grid size-10 place-items-center rounded-full bg-brass/15 text-brass"><Icon name="users" className="size-4.5" /></span>
-                                <span><span className="block font-semibold">Large groups welcome</span><span className="text-ivory/55">Booths and family tables</span></span>
-                            </li>
-                        </ul>
-
-                        <a href={tel} className="mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-ivory ring-1 ring-ivory/25 transition hover:ring-brass-light/70">
-                            <Icon name="phone" className="size-4" />Prefer to call? {CONTACT.phone}
-                        </a>
+                <form onSubmit={handleSubmit(onSubmit)} noValidate className="-mx-4 bg-paper px-4 py-6 text-ink sm:mx-0 sm:p-8 lg:col-span-7">
+                    <div className="grid gap-5 sm:grid-cols-2">
+                        <Field label="Name" error={errors.name}>
+                            <input type="text" autoComplete="name" aria-invalid={ariaInvalid('name')} className={field} {...register('name')} />
+                        </Field>
+                        <Field label="Mobile number" error={errors.phone}>
+                            <input type="tel" autoComplete="tel" inputMode="tel" aria-invalid={ariaInvalid('phone')} className={field} {...register('phone')} />
+                        </Field>
+                        <Field label="Date" error={errors.date}>
+                            <input type="date" min={todayIST()} aria-invalid={ariaInvalid('date')} className={field} {...register('date')} />
+                        </Field>
+                        <Field label="Time" error={errors.time}>
+                            <input type="time" min="13:00" max="23:30" step="900" aria-invalid={ariaInvalid('time')} className={field} {...register('time')} />
+                        </Field>
+                        <Field label="How many people?" error={errors.guests}>
+                            <input type="number" min="1" max="30" aria-invalid={ariaInvalid('guests')} className={field} {...register('guests')} />
+                        </Field>
+                        <Field label="Occasion (optional)" error={errors.occasion}>
+                            <select className={field} {...register('occasion')}>
+                                <option value="">Just dinner</option>
+                                {occasions.map((o) => <option key={o}>{o}</option>)}
+                            </select>
+                        </Field>
+                        <Field label="Anything else? (optional)" error={errors.note} className="sm:col-span-2">
+                            <textarea rows="2" placeholder="A booth, a high chair for the little one…" aria-invalid={ariaInvalid('note')} className={`${field} resize-none`} {...register('note')} />
+                        </Field>
                     </div>
 
-                    <form onSubmit={handleSubmit(onSubmit)} noValidate className="rounded-3xl bg-ivory p-5 shadow-2xl shadow-black/40 sm:p-7">
-                        <div className="grid gap-4 sm:grid-cols-2">
-                            <Field label="Your name" icon="user" error={errors.name}>
-                                <input type="text" autoComplete="name" placeholder="Full name" aria-invalid={ariaInvalid('name')} className={field} {...register('name')} />
-                            </Field>
-                            <Field label="Mobile" icon="phone" error={errors.phone}>
-                                <input type="tel" autoComplete="tel" inputMode="tel" placeholder="98xxxxxx10" aria-invalid={ariaInvalid('phone')} className={field} {...register('phone')} />
-                            </Field>
-                            <Field label="Date" icon="calendar" error={errors.date}>
-                                <input type="date" min={todayIST()} aria-invalid={ariaInvalid('date')} className={field} {...register('date')} />
-                            </Field>
-                            <Field label="Time" icon="clock" error={errors.time}>
-                                <input type="time" min="13:00" max="23:30" step="900" aria-invalid={ariaInvalid('time')} className={field} {...register('time')} />
-                            </Field>
-                            <Field label="Guests" icon="users" error={errors.guests}>
-                                <input type="number" min="1" max="30" aria-invalid={ariaInvalid('guests')} className={field} {...register('guests')} />
-                            </Field>
-                            <Field label="Occasion" icon="sparkle" error={errors.occasion}>
-                                <select className={field} {...register('occasion')}>
-                                    <option value="">Just dinner</option>
-                                    {occasions.map((o) => <option key={o}>{o}</option>)}
-                                </select>
-                            </Field>
-                            <Field label="Anything we should know?" error={errors.note} className="sm:col-span-2">
-                                <textarea rows="2" placeholder="Booth seating, high chair, a cake for the table…" aria-invalid={ariaInvalid('note')} className={`${field} resize-none`} {...register('note')} />
-                            </Field>
-                        </div>
-
+                    <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5">
                         <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-ink py-3.5 text-sm font-semibold text-ivory shadow-lg shadow-ink/25 transition hover:bg-navy active:scale-[0.99] disabled:opacity-60"
+                            className="w-full rounded-md bg-ink px-7 py-3.5 font-bold text-paper transition hover:bg-navy disabled:opacity-60 sm:w-auto sm:py-3"
                         >
-                            {isSubmitting ? 'Sending…' : <>Request a table<Icon name="arrow" className="size-4" /></>}
+                            {isSubmitting ? 'Sending…' : 'Send booking request'}
                         </button>
-                        <p className="mt-3 text-center text-xs text-ink/45">We confirm every booking with a quick call.</p>
-                    </form>
-                </div>
+                        <p className="text-center text-sm text-ink/55 sm:text-left">We confirm every booking by phone.</p>
+                    </div>
+                </form>
             </div>
         </section>
     )

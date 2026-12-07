@@ -8,9 +8,10 @@ function istHour() {
     return get('hour') + get('minute') / 60
 }
 
-const label = (h) => (h % 24 === 0 ? '12 AM' : h === 12 ? '12 PM' : h > 12 ? `${h - 12} PM` : `${h} AM`)
+const label = (h) => (h % 24 === 0 ? 'midnight' : h === 12 ? '12 PM' : h > 12 ? `${h - 12} PM` : `${h} AM`)
 
-/** Live open / closed state from HOURS, refreshed every minute. */
+/** Live open / closed state from HOURS, refreshed every minute.
+ *  `next` is the other half of the sentence: "closes at midnight" / "opens at 1 PM". */
 export default function useOpenStatus() {
     const [now, setNow] = useState(istHour)
 
@@ -20,8 +21,6 @@ export default function useOpenStatus() {
     }, [])
 
     const isOpen = now >= HOURS.open && now < HOURS.close
-    return {
-        isOpen,
-        text: isOpen ? `Open now · closes ${label(HOURS.close)}` : `Closed · opens ${label(HOURS.open)}`,
-    }
+    const next = isOpen ? `closes at ${label(HOURS.close)}` : `opens at ${label(HOURS.open)}`
+    return { isOpen, next, text: `${isOpen ? 'Open now' : 'Closed'}, ${next}` }
 }

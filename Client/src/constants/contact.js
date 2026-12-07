@@ -4,9 +4,9 @@ export const CONTACT = {
     name: "Mak's Kitchen",
     tagline: 'Combining good flavours & fine dining',
     phone: '+91 90302 01028',
-    address: '4th Floor, above KFC, opp. Pillar No. 3, Mehdipatnam',
+    address: '4th floor, above KFC, opp. Pillar No. 3, Mehdipatnam',
     fullAddress: '10-3-76, 4th Floor, above KFC, opposite Pillar No. 3, PVNR Expressway, Mehdipatnam, Hyderabad, Telangana 500006',
-    hours: 'Open daily · 1 PM – 12 AM',
+    hours: 'Every day, 1 PM – 12 AM',
     costForTwo: '₹1,100 for two',
     instagramHandle: '@makskitchenhyd',
 }
@@ -26,9 +26,3 @@ export const LINKS = {
     zomatoOrder: 'https://www.zomato.com/hyderabad/maks-kitchen-1-mehdipatnam/order',
 }
 
-// Public ratings shown in the hero and the reviews section
-export const RATINGS = [
-    { source: 'Google', score: '4.2', count: '3,400+ reviews' },
-    { source: 'Zomato dining', score: '4.3', count: 'Dine-in ratings' },
-    { source: 'Zomato delivery', score: '4.5', count: '9,200+ ratings' },
-]

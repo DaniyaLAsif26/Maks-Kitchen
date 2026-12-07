@@ -10,7 +10,7 @@ function App() {
       <Toaster
         position="bottom-right"
         offset={{ bottom: 32, right: 24 }}
-        mobileOffset={{ bottom: 88, right: 16 }}
+        mobileOffset={{ bottom: 72, right: 16 }}
         toastOptions={{
           unstyled: true,
           classNames: {
@@ -18,7 +18,7 @@ function App() {
             title: 'text-sm font-semibold',
             description: 'text-sm opacity-80',
             icon: 'shrink-0',
-            success: 'border-brass/40 bg-ink text-ivory',
+            success: 'border-saffron/40 bg-ink text-paper',
             error: 'border-chilli/30 bg-red-50 text-red-800',
           },
         }}

@@ -1,66 +1,63 @@
-import Icon from '../Icon/Icon'
-import SectionHeading from '../Common/SectionHeading'
 import useOpenStatus from '../../hooks/useOpenStatus'
-import { CONTACT, tel, directions, mapEmbed, LINKS } from '../../constants/contact'
+import { CONTACT, tel, directions, mapEmbed } from '../../constants/contact'
 import { wrap } from '../../constants/layout'
 
-/** "Visit us" - live open status, address, phone and an embedded Google map. */
+// From the restaurant's Zomato and Google listings - check with them before launch
+const goodToKnow = [
+    ['Parking', 'Free, at the building'],
+    ['Seating', 'Booths and family tables'],
+    ['Children', 'Very welcome'],
+    ['Vegetarian', 'A full veg section, Indian and Chinese'],
+    ['Access', 'Step-free entry'],
+    ['Wi-Fi', 'Available'],
+    ['Payment', 'Cash, cards and digital payments'],
+    ['Delivery', 'On Zomato, or call us for takeaway'],
+]
+
+/** "Finding us" - directions in plain words, hours, practical details and the map. */
 export default function Visit() {
     const { isOpen, text } = useOpenStatus()
 
-    const rows = [
-        { icon: 'pin', label: 'Address', value: CONTACT.fullAddress },
-        { icon: 'clock', label: 'Hours', value: 'Every day · 1:00 PM – 12:00 AM' },
-        { icon: 'phone', label: 'Phone', value: CONTACT.phone, href: tel },
-        { icon: 'instagram', label: 'Instagram', value: CONTACT.instagramHandle, href: LINKS.instagram, external: true },
-    ]
-
     return (
-        <section id="visit" className={`${wrap} scroll-mt-24 py-20 sm:py-28`}>
-            <div className="grid overflow-hidden rounded-[2.5rem] bg-white shadow-xl shadow-ink/5 ring-1 ring-ink/5 lg:grid-cols-[1fr_1.2fr]">
-                <div className="p-6 sm:p-10 lg:p-12">
-                    <SectionHeading eyebrow="Visit us" icon="pin" title="Find us in Mehdipatnam" />
-
-                    <p className={`mt-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold ${isOpen ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-chilli'}`}>
-                        <span className={`size-2 rounded-full ${isOpen ? 'animate-pulse bg-emerald-500' : 'bg-chilli'}`} />{text}
+        <section id="visit" className="scroll-mt-20 bg-paper py-14 sm:py-24 lg:py-28">
+            {/* Phones: address and hours, then the map, then the details. Laptops: words left, map right. */}
+            <div className={`${wrap} grid gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12`}>
+                <div className="lg:col-span-5">
+                    <h2 className="font-display text-[2.75rem] leading-none text-ink sm:text-6xl">Finding us</h2>
+                    <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/75 sm:mt-6">
+                        We’re on the 4th floor of 10-3-76, above KFC, opposite Pillar No. 3 on the PVNR Expressway
+                        in Mehdipatnam.
                     </p>
-
-                    <dl className="mt-8 space-y-5">
-                        {rows.map(({ icon, label, value, href, external }) => (
-                            <div key={label} className="flex gap-4">
-                                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-sand text-brass-dark">
-                                    <Icon name={icon} className="size-5" />
-                                </span>
-                                <div>
-                                    <dt className="text-xs font-semibold uppercase tracking-wider text-ink/45">{label}</dt>
-                                    <dd className="mt-0.5 text-ink">
-                                        {href
-                                            ? <a href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} className="font-semibold transition hover:text-brass-dark">{value}</a>
-                                            : value}
-                                    </dd>
-                                </div>
-                            </div>
-                        ))}
-                    </dl>
-
-                    <div className="mt-9 flex flex-wrap gap-3">
-                        <a href={directions} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-ivory transition hover:bg-navy">
-                            <Icon name="pin" className="size-4" />Get directions
-                        </a>
-                        <a href={tel} className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-ink ring-1 ring-ink/15 transition hover:ring-brass">
-                            <Icon name="phone" className="size-4" />Call now
-                        </a>
+                    <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
+                        <a href={directions} target="_blank" rel="noreferrer" className="py-1.5 text-chilli underline underline-offset-4">Get directions ↗︎</a>
+                        <a href={tel} className="py-1.5 text-chilli underline underline-offset-4">{CONTACT.phone}</a>
                     </div>
+
+                    <h3 className="mt-9 text-xs font-semibold uppercase tracking-wider text-ink/45 sm:mt-12">Hours</h3>
+                    <p className="mt-2 text-lg font-medium text-ink">{CONTACT.hours}</p>
+                    <p className={`text-[15px] ${isOpen ? 'text-emerald-700' : 'text-chilli'}`}>{text}.</p>
                 </div>
 
-                <div className="relative min-h-[360px] bg-sand">
+                <div className="relative -mx-4 h-80 border-y border-ink/15 bg-sand sm:mx-0 sm:h-[26rem] sm:border lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:h-auto lg:min-h-[440px]">
                     <iframe
                         title="Mak's Kitchen on Google Maps"
                         src={mapEmbed}
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"
-                        className="absolute inset-0 size-full border-0 grayscale-[30%] sepia-[15%]"
+                        className="absolute inset-0 size-full border-0"
                     />
+                </div>
+
+                <div className="lg:col-span-5 lg:col-start-1">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-ink/45">Good to know</h3>
+                    <dl className="mt-3 border-t border-ink/15 text-[15px] md:grid md:grid-cols-2 md:gap-x-10 lg:block">
+                        {goodToKnow.map(([term, detail]) => (
+                            <div key={term} className="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-ink/15 py-2.5 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+                                <dt className="text-ink/55">{term}</dt>
+                                <dd className="text-ink">{detail}</dd>
+                            </div>
+                        ))}
+                    </dl>
                 </div>
             </div>
         </section>
