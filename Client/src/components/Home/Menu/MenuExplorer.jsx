@@ -30,7 +30,7 @@ export default function MenuExplorer() {
                         <header className="text-center">
                             <p className="font-script text-2xl text-chilli">Mak’s Kitchen</p>
                             <h2 className="mt-1 font-display text-5xl leading-none text-ink sm:text-6xl">Menu</h2>
-                            <p className="mt-3 text-sm text-ink/55">Prices in rupees, before taxes. A green mark means vegetarian.</p>
+                            <p className="mt-3 text-sm text-ink/55">All prices in rupees, exclusive of taxes. Vegetarian dishes are marked in green.</p>
                         </header>
 
                         {/* Search + veg switch */}
@@ -42,7 +42,7 @@ export default function MenuExplorer() {
                                     type="search"
                                     value={query}
                                     onChange={(e) => setQuery(e.target.value)}
-                                    placeholder="Try “mutton” or “naan”"
+                                    placeholder="Search dishes, e.g. mutton or naan"
                                     className="w-full bg-transparent py-1.5 text-base text-ink outline-none placeholder:text-ink/40"
                                 />
                             </label>
@@ -101,8 +101,8 @@ export default function MenuExplorer() {
                             ) : (
                                 <p className="mx-auto mt-10 max-w-sm text-center text-ink/60">
                                     {q
-                                        ? 'Nothing by that name, sorry. Give us a call and ask; the kitchen can often make it for you.'
-                                        : 'Nothing vegetarian in this section. Try Paneer Ka Khazana.'}
+                                        ? 'No dishes match your search. Please call us to ask about anything not listed.'
+                                        : 'There are no vegetarian dishes in this section. See Paneer Ka Khazana for vegetarian mains.'}
                                 </p>
                             )}
                         </div>
@@ -110,9 +110,9 @@ export default function MenuExplorer() {
                 </div>
 
                 <p className="mt-8 px-2 text-center text-ink/70">
-                    Eating at home tonight?{' '}
+                    Delivery is available{' '}
                     <a href={LINKS.zomatoOrder} target="_blank" rel="noreferrer" className="font-semibold text-chilli underline underline-offset-4">
-                        Order on Zomato ↗︎
+                        through Zomato ↗︎
                     </a>
                 </p>
             </div>

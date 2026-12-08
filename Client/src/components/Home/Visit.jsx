@@ -4,17 +4,17 @@ import { wrap } from '../../constants/layout'
 
 // From the restaurant's Zomato and Google listings - check with them before launch
 const goodToKnow = [
-    ['Parking', 'Free, at the building'],
+    ['Parking', 'Free parking available'],
     ['Seating', 'Booths and family tables'],
-    ['Children', 'Very welcome'],
-    ['Vegetarian', 'A full veg section, Indian and Chinese'],
+    ['Families', 'Child-friendly'],
+    ['Vegetarian', 'Dedicated Indian and Chinese veg menu'],
     ['Access', 'Step-free entry'],
     ['Wi-Fi', 'Available'],
     ['Payment', 'Cash, cards and digital payments'],
-    ['Delivery', 'On Zomato, or call us for takeaway'],
+    ['Delivery', 'Through Zomato; takeaway by phone'],
 ]
 
-/** "Finding us" - directions in plain words, hours, practical details and the map. */
+/** "Visit us" - directions in plain words, hours, practical details and the map. */
 export default function Visit() {
     const { isOpen, text } = useOpenStatus()
 
@@ -23,10 +23,10 @@ export default function Visit() {
             {/* Phones: address and hours, then the map, then the details. Laptops: words left, map right. */}
             <div className={`${wrap} grid gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12`}>
                 <div className="lg:col-span-5">
-                    <h2 className="font-display text-[2.75rem] leading-none text-ink sm:text-6xl">Finding us</h2>
+                    <h2 className="font-display text-[2.75rem] leading-none text-ink sm:text-6xl">Visit us</h2>
                     <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/75 sm:mt-6">
-                        We’re on the 4th floor of 10-3-76, above KFC, opposite Pillar No. 3 on the PVNR Expressway
-                        in Mehdipatnam.
+                        4th Floor, 10-3-76, above KFC, opposite Pillar No. 3, PVNR Expressway, Mehdipatnam,
+                        Hyderabad 500006.
                     </p>
                     <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
                         <a href={directions} target="_blank" rel="noreferrer" className="py-1.5 text-chilli underline underline-offset-4">Get directions ↗︎</a>
@@ -49,7 +49,7 @@ export default function Visit() {
                 </div>
 
                 <div className="lg:col-span-5 lg:col-start-1">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-ink/45">Good to know</h3>
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-ink/45">Facilities</h3>
                     <dl className="mt-3 border-t border-ink/15 text-[15px] md:grid md:grid-cols-2 md:gap-x-10 lg:block">
                         {goodToKnow.map(([term, detail]) => (
                             <div key={term} className="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-ink/15 py-2.5 sm:grid-cols-[7.5rem_1fr] sm:gap-4">

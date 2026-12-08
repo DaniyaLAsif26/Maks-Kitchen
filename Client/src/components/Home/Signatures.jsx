@@ -5,7 +5,7 @@ import HandNote from '../Common/HandNote'
 import { SIGNATURES } from '../../constants/signatures'
 import { wrap } from '../../constants/layout'
 
-/** "First time here?" - six dishes as a numbered list on cream, after the dark hero. On laptops the
+/** "Signature dishes" - six dishes as a numbered list on cream, after the dark hero. On laptops the
  *  photo on the left follows whichever dish you point at; phones and tablets get a thumbnail per dish. */
 export default function Signatures() {
     const [active, setActive] = useState(0)
@@ -15,11 +15,11 @@ export default function Signatures() {
             <div className={wrap}>
                 <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
                     <h2 className="font-display text-4xl leading-[1.02] sm:text-6xl">
-                        First time here?<br />
-                        <span className="text-chilli">Order these.</span>
+                        Our signature<br />
+                        <span className="text-chilli">dishes.</span>
                     </h2>
                     <p className="max-w-sm text-ink/60">
-                        The dishes people write about most in their reviews, plus a couple we’re proud of ourselves.
+                        The dishes our guests mention most often in their reviews, alongside the house specialities of our kitchen.
                     </p>
                 </div>
 
@@ -60,7 +60,7 @@ export default function Signatures() {
                             ))}
                         </ol>
                         <HandNote tone="text-chilli" className="mt-6 text-lg">
-                            tell us if you like it less spicy
+                            spice levels adjusted on request
                         </HandNote>
                     </div>
                 </div>

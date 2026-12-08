@@ -1,4 +1,3 @@
-import HandNote from '../Common/HandNote'
 import { directions, LINKS } from '../../constants/contact'
 import { wrap } from '../../constants/layout'
 
@@ -18,10 +17,10 @@ export default function Reviews() {
                 <div className="md:col-span-5">
                     <p className="font-display text-[7rem] leading-[0.8] text-ink sm:text-[9rem] lg:text-[10rem]">4.2</p>
                     <p className="mt-6 max-w-xs text-xl leading-snug text-ink">
-                        out of 5 on Google, from 3,407 reviews.
+                        out of 5 on Google, across 3,407 reviews.
                     </p>
                     <p className="mt-4 max-w-xs leading-relaxed text-ink/60">
-                        On Zomato it’s 4.3 for dining in and 4.5 for delivery, from more than 9,000 ratings.
+                        Rated 4.3 for dining and 4.5 for delivery on Zomato, across more than 9,000 ratings.
                     </p>
                     <div className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-[15px] font-semibold">
                         <a href={directions} target="_blank" rel="noreferrer" className="py-1.5 text-chilli underline underline-offset-4">Google reviews ↗︎</a>
@@ -30,24 +29,17 @@ export default function Reviews() {
                 </div>
 
                 <div className="md:col-span-7 lg:col-span-6 lg:col-start-7">
-                    <h2 className="font-display text-[2rem] leading-tight text-ink sm:text-[2.6rem]">What people write about</h2>
+                    <h2 className="font-display text-[2rem] leading-tight text-ink sm:text-[2.6rem]">Most mentioned dishes</h2>
                     <p className="mt-4 leading-relaxed text-ink/65">
-                        Read through the reviews and the same things keep coming up: the biryani, friendly staff,
-                        and a comfortable room for a family dinner. These are the dishes named most often.
+                        The dishes our guests name most often in their Google reviews, by number of mentions.
                     </p>
 
-                    {/* The note sits above the list and points down at the top count */}
-                    <div className="mt-6 hidden justify-end pr-8 sm:flex">
-                        <HandNote arrow="right" tone="text-chilli" className="text-lg">
-                            that’s a lot of thread chicken
-                        </HandNote>
-                    </div>
 
-                    <ol className="mt-8 border-t border-ink/15 sm:mt-0">
+                    <ol className="mt-8 border-t border-ink/15">
                         {mentions.map(({ dish, count }) => (
                             <li key={dish} className="flex items-baseline justify-between gap-4 border-b border-ink/15 py-3.5 sm:py-4">
                                 <span className="text-[17px] font-medium text-ink sm:text-lg">{dish}</span>
-                                <span className="shrink-0 tabular-nums text-ink/55">{count} reviews</span>
+                                <span className="shrink-0 tabular-nums text-ink/55">{count} mentions</span>
                             </li>
                         ))}
                     </ol>

@@ -9,7 +9,7 @@ export const IMAGES = {
     // Hero
     heroBiryani: unsplash('photo-1691171047312-d809eccef46d', 1200),
 
-    // "What to order"
+    // Signature dishes
     biryani: unsplash('photo-1691171047462-66025ecd5efc'),
     crispyFried: unsplash('photo-1750680229991-726754d4d58b'),
     masalaFry: unsplash('photo-1603496987351-f84a3ba5ec85'),

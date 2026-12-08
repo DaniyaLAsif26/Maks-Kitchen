@@ -28,7 +28,7 @@ export const MENU = [
         subtitle: 'Biryani & rice',
         note: 'The biryani is slow-cooked on dum.',
         items: [
-            { name: 'Mutton Dum Biryani', desc: 'Our Zafrani biryani', price: 515, tag: 'Try this' },
+            { name: 'Mutton Dum Biryani', desc: 'Our Zafrani biryani', price: 515, tag: 'Recommended' },
             { name: 'Chicken Maks Special Rice', price: 300, tag: 'House special' },
             { name: 'Veg Maks Special Rice', price: 280, veg: true },
             { name: 'Mixed Fried Rice', price: 300 },
@@ -82,7 +82,7 @@ export const MENU = [
         subtitle: 'Murrel fish & prawns',
         note: 'Done Indian or Chinese style.',
         items: [
-            { name: 'Apollo Fish Dry', price: 573, tag: 'Try this' },
+            { name: 'Apollo Fish Dry', price: 573, tag: 'Recommended' },
             { name: 'Goan Prawns Dry', price: 573 },
             { name: 'Golden Fried Prawns', price: 573 },
             { name: 'Fish Hara Masala Dry', price: 573 },
@@ -102,7 +102,7 @@ export const MENU = [
         subtitle: 'Indo-Chinese starters',
         note: 'Several come dry or with gravy, your choice.',
         items: [
-            { name: 'Thread Chicken Dry', price: 500, tag: 'Try this' },
+            { name: 'Thread Chicken Dry', price: 500, tag: 'Recommended' },
             { name: 'Chicken 99', price: 470, tag: 'House special' },
             { name: 'Stick Chicken', price: 500 },
             { name: 'Chicken Majestic Dry', price: 470 },
@@ -193,7 +193,7 @@ export const MENU = [
         title: 'Desserts & Sides',
         note: 'Save room for the Apricot Delight.',
         items: [
-            { name: 'Apricot Delight', price: 200, veg: true, tag: 'Try this' },
+            { name: 'Apricot Delight', price: 200, veg: true, tag: 'Recommended' },
             { name: 'Trifle Pudding', price: 200, veg: true },
             { name: 'Mix Raita', price: 100, veg: true },
             { name: 'Green Salad', price: 90, veg: true },

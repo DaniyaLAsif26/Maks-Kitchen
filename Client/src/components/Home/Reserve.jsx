@@ -31,8 +31,8 @@ export default function Reserve() {
     // No backend yet: once the Server exists, POST `data` to /api/reservations here
     const onSubmit = async (data) => {
         await new Promise((r) => setTimeout(r, 600))
-        toast.success(`Thanks, ${data.name.split(' ')[0]}.`, {
-            description: `We’ll call ${data.phone} shortly to confirm your table for ${data.guests}.`,
+        toast.success(`Thank you, ${data.name.split(' ')[0]}. Your request has been received.`, {
+            description: `Our team will call you on ${data.phone} to confirm your table for ${data.guests}.`,
         })
         reset()
     }
@@ -45,13 +45,13 @@ export default function Reserve() {
                 <div className="lg:col-span-5">
                     <h2 className="font-display text-[2.75rem] leading-none sm:text-6xl">Book a table</h2>
                     <p className="mt-6 max-w-sm text-lg leading-relaxed text-white/85">
-                        Tell us the day, the time and how many of you are coming. We’ll call you back to confirm.
+                        Send us a reservation request and our team will call you to confirm your booking.
                     </p>
-                    <p className="mt-8 text-white/75 sm:mt-10">Rather speak to someone?</p>
+                    <p className="mt-8 text-white/75 sm:mt-10">To reserve by phone</p>
                     <a href={tel} className="mt-1 inline-block font-display text-3xl text-white underline decoration-white/30 underline-offset-[6px] hover:decoration-white sm:text-4xl">
                         {CONTACT.phone}
                     </a>
-                    <p className="mt-2 text-sm text-white/65">Any day between 1 PM and midnight.</p>
+                    <p className="mt-2 text-sm text-white/65">Daily, 1 PM to midnight</p>
                 </div>
 
                 <form onSubmit={handleSubmit(onSubmit)} noValidate className="-mx-4 bg-paper px-4 py-6 text-ink sm:mx-0 sm:p-8 lg:col-span-7">
@@ -68,17 +68,17 @@ export default function Reserve() {
                         <Field label="Time" error={errors.time}>
                             <input type="time" min="13:00" max="23:30" step="900" aria-invalid={ariaInvalid('time')} className={field} {...register('time')} />
                         </Field>
-                        <Field label="How many people?" error={errors.guests}>
+                        <Field label="Number of guests" error={errors.guests}>
                             <input type="number" min="1" max="30" aria-invalid={ariaInvalid('guests')} className={field} {...register('guests')} />
                         </Field>
                         <Field label="Occasion (optional)" error={errors.occasion}>
                             <select className={field} {...register('occasion')}>
-                                <option value="">Just dinner</option>
+                                <option value="">None</option>
                                 {occasions.map((o) => <option key={o}>{o}</option>)}
                             </select>
                         </Field>
-                        <Field label="Anything else? (optional)" error={errors.note} className="sm:col-span-2">
-                            <textarea rows="2" placeholder="A booth, a high chair for the little one…" aria-invalid={ariaInvalid('note')} className={`${field} resize-none`} {...register('note')} />
+                        <Field label="Special requests (optional)" error={errors.note} className="sm:col-span-2">
+                            <textarea rows="2" placeholder="Seating preference, high chair, dietary needs" aria-invalid={ariaInvalid('note')} className={`${field} resize-none`} {...register('note')} />
                         </Field>
                     </div>
 
@@ -90,7 +90,7 @@ export default function Reserve() {
                         >
                             {isSubmitting ? 'Sending…' : 'Send booking request'}
                         </button>
-                        <p className="text-center text-sm text-ink/55 sm:text-left">We confirm every booking by phone.</p>
+                        <p className="text-center text-sm text-ink/55 sm:text-left">All reservations are confirmed by phone.</p>
                     </div>
                 </form>
             </div>

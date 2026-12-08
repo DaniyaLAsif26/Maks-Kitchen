@@ -30,15 +30,15 @@ export default function HeroSection() {
                 </div>
 
                 <div className={`${alignLeft} flex shrink-0 flex-col justify-center pb-8 pt-6 sm:pb-10 sm:pt-10 lg:py-8`}>
-                    <p className="text-sm font-medium text-brass-light">Mehdipatnam, Hyderabad</p>
+                    <p className="text-sm font-medium text-brass-light">Multi-cuisine restaurant, Mehdipatnam</p>
 
                     <h1 className="mt-3 font-display text-[clamp(2.2rem,10vw,4rem)] leading-[1.02] sm:mt-4 lg:text-6xl">
-                        Biryani, tandoor &amp; Chinese.
+                        Good flavours, fine dining.
                     </h1>
 
                     <p className="mt-4 max-w-md text-base leading-relaxed text-paper/70 sm:mt-6 sm:text-lg">
-                        A family restaurant on the fourth floor, above KFC on the PVNR Expressway. Open every day,
-                        1 PM till midnight.
+                        A Hyderabad favourite for Mughlai, North Indian and Chinese cuisine, and the home of our
+                        signature Zafrani mutton biryani.
                     </p>
 
                     <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 sm:mt-8">
@@ -52,8 +52,8 @@ export default function HeroSection() {
 
                     {/* Left off phones so the whole hero fits on one screen; the Reviews section has the numbers */}
                     <p className="mt-10 hidden max-w-md border-t border-white/10 pt-5 text-sm leading-relaxed text-paper/55 sm:block lg:mt-8">
-                        <strong className="font-semibold text-paper">4.2 on Google</strong> from 3,407 reviews, and{' '}
-                        <strong className="font-semibold text-paper">4.5 on Zomato</strong> from over 9,000 delivery ratings.
+                        Rated <strong className="font-semibold text-paper">4.2 on Google</strong> across 3,407 reviews and{' '}
+                        <strong className="font-semibold text-paper">4.5 on Zomato</strong> across more than 9,000 delivery ratings.
                     </p>
                 </div>
             </div>
